@@ -24,6 +24,7 @@ public enum class PersonalProvider(
     PAY_INFO("payinfo"),
     HEALTH_CONNECT("health-connect"),
     OURA("oura"),
+    RED_CONNECT("redconnect"),
     ;
 
     public val namespace: Namespace = Namespace("urn:openhealth:provider:$code")
