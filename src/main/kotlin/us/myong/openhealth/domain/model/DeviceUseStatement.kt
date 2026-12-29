@@ -2,8 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias DeviceUseStatementId = Id<DeviceUseStatement>
 
-public enum class DeviceUseStatus { ACTIVE, COMPLETED, ENTERED_IN_ERROR, INTENDED, STOPPED, ON_HOLD }
-
 public class DeviceUseStatement(
     id: DeviceUseStatementId = DeviceUseStatementId(),
     public val status: DeviceUseStatus,

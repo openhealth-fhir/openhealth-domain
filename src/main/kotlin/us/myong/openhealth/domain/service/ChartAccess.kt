@@ -1,28 +1,13 @@
 package us.myong.openhealth.domain.service
 
-import us.myong.openhealth.domain.model.CodeableConcept
 import us.myong.openhealth.domain.model.Coding
 import us.myong.openhealth.domain.model.Consent
 import us.myong.openhealth.domain.model.ConsentDecision
 import us.myong.openhealth.domain.model.ConsentStatus
 import us.myong.openhealth.domain.model.Patient
-import us.myong.openhealth.domain.model.PatientId
 import us.myong.openhealth.domain.model.RecordHistory
 import us.myong.openhealth.domain.model.RecordLink
 import us.myong.openhealth.domain.model.RecordState
-import java.time.OffsetDateTime
-
-public enum class ChartAudience { SELF, FAMILY, CARE_TEAM, ANALYSIS }
-
-public data class ChartRead(
-    public val patientId: PatientId,
-    public val actor: RecordLink<*>,
-    public val audience: ChartAudience,
-    public val action: Coding,
-    public val purpose: Coding,
-    public val at: OffsetDateTime,
-    public val scope: CodeableConcept,
-)
 
 /** Local chart projection policy. The adapter supplies the authenticated actor and records the read. */
 public object ChartAccess {

@@ -2,8 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias AccountId = Id<Account>
 
-public enum class AccountStatus { ACTIVE, INACTIVE, ENTERED_IN_ERROR, ON_HOLD, UNKNOWN }
-
 public class Account(
     id: AccountId = AccountId(),
     public val status: AccountStatus,

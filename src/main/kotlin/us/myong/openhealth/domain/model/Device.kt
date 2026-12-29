@@ -2,8 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias DeviceId = Id<Device>
 
-public enum class DeviceStatus { ACTIVE, INACTIVE, ENTERED_IN_ERROR, UNKNOWN }
-
 public class Device(
     id: DeviceId = DeviceId(),
     public val type: CodeableConcept,

@@ -4,69 +4,6 @@ import kotlin.reflect.KClass
 
 public typealias ImportBatchId = Id<ImportBatch>
 
-public enum class ImportDecision { NEW, UPDATED, UNCHANGED, REVIEW_REQUIRED }
-
-/** Patient scope is part of the identity of clinical resources, including imaging. */
-public data class SourceRecordKey(
-    public val provider: Namespace,
-    public val type: KClass<*>,
-    public val externalId: String,
-    public val patientId: PatientId? = null,
-    public val channel: MeasurementChannel? = null,
-) {
-    init {
-        require(externalId.isNotBlank())
-        require(channel == null || (requiresPatient && patientId != null))
-    }
-
-    public val requiresPatient: Boolean
-        get() = type !in directoryTypes
-}
-
-private val directoryTypes =
-    setOf(
-        Patient::class,
-        Organization::class,
-        Practitioner::class,
-        PractitionerRole::class,
-        Medication::class,
-        Location::class,
-        HealthcareService::class,
-        CodeSystem::class,
-        ValueSet::class,
-        ConceptMap::class,
-    )
-
-public data class ImportItem(
-    public val key: SourceRecordKey,
-    public val fingerprint: String,
-    public val decision: ImportDecision,
-    public val measurement: MeasurementSource? = null,
-) {
-    init {
-        require(fingerprint.isNotBlank())
-        require(decision == ImportDecision.REVIEW_REQUIRED || key.requiresPatient == (key.patientId != null))
-        if (measurement != null) {
-            val channel = requireNotNull(key.channel)
-            require(measurement.key(channel.metric, key.type, channel.system) == key)
-        }
-    }
-}
-
-public data class ImportCounts(
-    public val created: Int,
-    public val updated: Int,
-    public val unchanged: Int,
-    public val review: Int,
-) {
-    init {
-        require(minOf(created, updated, unchanged, review) >= 0)
-        require(created.toLong() + updated + unchanged + review <= Int.MAX_VALUE) { "Import total exceeds Int range" }
-    }
-
-    public val total: Int get() = created + updated + unchanged + review
-}
-
 /** Fingerprints identify source revisions. Conflicting duplicates in one delivery require review. */
 public class ImportBatch(
     id: ImportBatchId = ImportBatchId(),

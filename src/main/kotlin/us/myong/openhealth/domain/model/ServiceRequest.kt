@@ -2,22 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias ServiceRequestId = Id<ServiceRequest>
 
-public enum class RequestStatus { DRAFT, ACTIVE, ON_HOLD, REVOKED, COMPLETED, ENTERED_IN_ERROR, UNKNOWN }
-
-public enum class RequestIntent {
-    PROPOSAL,
-    PLAN,
-    DIRECTIVE,
-    ORDER,
-    ORIGINAL_ORDER,
-    REFLEX_ORDER,
-    FILLER_ORDER,
-    INSTANCE_ORDER,
-    OPTION,
-}
-
-public enum class RequestPriority { ROUTINE, URGENT, ASAP, STAT }
-
 public class ServiceRequest(
     id: ServiceRequestId = ServiceRequestId(),
     public val patientId: PatientId,

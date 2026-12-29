@@ -2,14 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias CareTeamId = Id<CareTeam>
 
-public enum class CareTeamStatus { PROPOSED, ACTIVE, SUSPENDED, INACTIVE, ENTERED_IN_ERROR }
-
-public data class TeamParticipant(
-    public val member: RecordLink<*>,
-    public val roles: ImmutableList<CodeableConcept>,
-    public val period: ClinicalPeriod? = null,
-)
-
 public class CareTeam(
     id: CareTeamId = CareTeamId(),
     public val patientId: PatientId,

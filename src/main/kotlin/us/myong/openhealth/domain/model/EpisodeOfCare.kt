@@ -2,21 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias EpisodeOfCareId = Id<EpisodeOfCare>
 
-public enum class EpisodeStatus(
-    wire: String,
-) : BoundCode {
-    PLANNED("planned"),
-    WAITLIST("waitlist"),
-    ACTIVE("active"),
-    ON_HOLD("onhold"),
-    FINISHED("finished"),
-    CANCELLED("cancelled"),
-    ENTERED_IN_ERROR("entered-in-error"),
-    ;
-
-    override val code: Code = Code(wire)
-}
-
 public class EpisodeOfCare(
     id: EpisodeOfCareId = EpisodeOfCareId(),
     public val patientId: PatientId,

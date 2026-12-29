@@ -4,27 +4,6 @@ import java.time.OffsetDateTime
 
 public typealias DiagnosticReportId = Id<DiagnosticReport>
 
-public enum class ReportStatus {
-    REGISTERED,
-    PARTIAL,
-    PRELIMINARY,
-    FINAL,
-    AMENDED,
-    CORRECTED,
-    APPENDED,
-    CANCELLED,
-    ENTERED_IN_ERROR,
-    UNKNOWN,
-}
-
-public data class DiagnosticReportIssued(
-    public val reportId: DiagnosticReportId,
-    public val patientId: PatientId,
-    public val issuedAt: OffsetDateTime,
-) : DomainEvent<DiagnosticReport> {
-    override val aggregateId: DiagnosticReportId get() = reportId
-}
-
 public class DiagnosticReport(
     id: DiagnosticReportId = DiagnosticReportId(),
     public val patientId: PatientId,

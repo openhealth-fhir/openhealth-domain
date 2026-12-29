@@ -4,23 +4,6 @@ import java.time.Instant
 
 public typealias ProvenanceId = Id<Provenance>
 
-public data class ProvenanceAgent(
-    public val who: RecordLink<*>,
-    public val role: CodeableConcept? = null,
-    public val onBehalfOf: RecordLink<*>? = null,
-) {
-    init {
-        require(who != onBehalfOf)
-    }
-}
-
-public enum class ProvenanceRole { DERIVATION, REVISION, QUOTATION, SOURCE, REMOVAL }
-
-public data class ProvenanceEntity(
-    public val role: ProvenanceRole,
-    public val what: RecordVersion,
-)
-
 public class Provenance(
     id: ProvenanceId = ProvenanceId(),
     public val targets: ImmutableList<RecordVersion>,

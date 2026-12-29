@@ -2,18 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias BiologicallyDerivedProductId = Id<BiologicallyDerivedProduct>
 
-public enum class ProductStatus(
-    wire: String,
-) : BoundCode {
-    AVAILABLE("available"),
-    UNAVAILABLE("unavailable"),
-    ;
-
-    override val code: Code = Code(wire)
-}
-
-public enum class ProductCategory { ORGAN, TISSUE, FLUID, CELLS, BIOLOGICAL_AGENT }
-
 public class BiologicallyDerivedProduct(
     id: BiologicallyDerivedProductId = BiologicallyDerivedProductId(),
     public val category: ProductCategory,

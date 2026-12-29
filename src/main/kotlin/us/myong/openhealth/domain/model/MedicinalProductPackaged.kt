@@ -2,16 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias MedicinalProductPackagedId = Id<MedicinalProductPackaged>
 
-public data class PackagedItem(
-    public val type: CodeableConcept,
-    public val quantity: Quantity,
-    public val contents: MedicinalProductManufacturedId,
-) {
-    init {
-        quantity.requirePositiveAmount()
-    }
-}
-
 public class MedicinalProductPackaged(
     id: MedicinalProductPackagedId = MedicinalProductPackagedId(),
     public val items: ImmutableList<PackagedItem>,

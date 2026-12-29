@@ -32,8 +32,4 @@ public abstract class AggregateRoot<A : AggregateRoot<A>> protected constructor(
     final override fun hashCode(): Int = 31 * javaClass.hashCode() + id.hashCode()
 }
 
-public interface DomainEvent<A : AggregateRoot<A>> {
-    public val aggregateId: Id<A>
-}
-
 public fun <A : AggregateRoot<A>> A.reference(): RecordLink<A> = RecordLink(javaClass.kotlin, id)

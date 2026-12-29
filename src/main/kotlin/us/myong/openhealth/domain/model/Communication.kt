@@ -4,24 +4,6 @@ import java.time.OffsetDateTime
 
 public typealias CommunicationId = Id<Communication>
 
-public sealed interface CommunicationContent {
-    public data class Text(
-        public val value: String,
-    ) : CommunicationContent {
-        init {
-            require(value.isNotBlank())
-        }
-    }
-
-    public data class Document(
-        public val attachment: Attachment,
-    ) : CommunicationContent
-
-    public data class Reference(
-        public val record: RecordLink<*>,
-    ) : CommunicationContent
-}
-
 public class Communication(
     id: CommunicationId = CommunicationId(),
     public val status: EventStatus,

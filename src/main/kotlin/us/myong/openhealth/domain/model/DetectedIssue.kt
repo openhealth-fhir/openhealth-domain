@@ -2,14 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias DetectedIssueId = Id<DetectedIssue>
 
-public enum class IssueSeverity { HIGH, MODERATE, LOW }
-
-public data class Mitigation(
-    public val action: CodeableConcept,
-    public val author: CareProvider,
-    public val date: ClinicalTime,
-)
-
 public class DetectedIssue(
     id: DetectedIssueId = DetectedIssueId(),
     public val status: ObservationStatus,

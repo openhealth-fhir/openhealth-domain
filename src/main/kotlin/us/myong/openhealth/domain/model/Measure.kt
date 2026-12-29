@@ -2,12 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias MeasureId = Id<Measure>
 
-public data class MeasurePopulation(
-    public val code: CodeableConcept,
-    public val criteria: Code,
-    public val description: String? = null,
-)
-
 public class Measure(
     id: MeasureId = MeasureId(),
     public val publication: Publication,

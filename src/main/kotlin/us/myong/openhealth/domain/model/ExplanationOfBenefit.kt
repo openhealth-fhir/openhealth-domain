@@ -2,8 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias ExplanationOfBenefitId = Id<ExplanationOfBenefit>
 
-public enum class BenefitStatus { ACTIVE, CANCELLED, DRAFT, ENTERED_IN_ERROR }
-
 public class ExplanationOfBenefit(
     id: ExplanationOfBenefitId = ExplanationOfBenefitId(),
     public val status: BenefitStatus,

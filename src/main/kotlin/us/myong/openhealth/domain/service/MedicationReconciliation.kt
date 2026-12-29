@@ -9,8 +9,6 @@ import us.myong.openhealth.domain.model.PatientId
 import us.myong.openhealth.domain.model.includes
 import java.time.LocalDate
 
-public enum class ReconciliationFlag { POSSIBLE_DUPLICATE, MISSING_DOSAGE, REPORTED_NOT_TAKEN, MISSING_INDICATION }
-
 /** Flags identify records to review. They never start or discontinue a therapy. */
 public object MedicationReconciliation {
     public fun review(

@@ -2,74 +2,9 @@ package us.myong.openhealth.domain.model
 
 public typealias PersonId = Id<Person>
 
-public enum class IdentityAssurance { LEVEL_1, LEVEL_2, LEVEL_3, LEVEL_4 }
-
-private fun RecordLink<*>.requirePersonTarget() {
+internal fun RecordLink<*>.requirePersonTarget() {
     require(type in setOf(Patient::class, Practitioner::class, RelatedPerson::class, Person::class))
 }
-
-public data class PersonLink(
-    public val target: RecordLink<*>,
-    public val assurance: IdentityAssurance? = null,
-) {
-    init {
-        target.requirePersonTarget()
-    }
-}
-
-/** A reviewed change to the shared identity. A role keeps its own identifiers and clinical data. */
-public data class PersonEdit(
-    public val expectedVersion: Long,
-    public val context: ActionContext,
-    public val reason: Code,
-) {
-    init {
-        require(expectedVersion > 0)
-        context.requireHuman()
-        require(context.occurredAt <= context.recordedAt)
-    }
-}
-
-public enum class PersonChange {
-    DETAILS_UPDATED,
-    IDENTIFIER_ADDED,
-    IDENTIFIER_RETIRED,
-    ROLE_LINKED,
-    ASSURANCE_CHANGED,
-    ROLE_UNLINKED,
-    ACTIVATED,
-    DEACTIVATED,
-}
-
-public data class PersonRevised(
-    override val aggregateId: PersonId,
-    public val version: Long,
-    public val change: PersonChange,
-    public val edit: PersonEdit,
-    public val fields: ImmutableList<PersonField> = immutableListOf(),
-    public val target: RecordLink<*>? = null,
-) : DomainEvent<Person> {
-    init {
-        require(version > 1 && edit.expectedVersion == version - 1)
-        require((change == PersonChange.DETAILS_UPDATED) == fields.isNotEmpty())
-        require(fields.distinct().size == fields.size)
-        val linkChanges = setOf(PersonChange.ROLE_LINKED, PersonChange.ROLE_UNLINKED, PersonChange.ASSURANCE_CHANGED)
-        require((change in linkChanges) == (target != null))
-        if (target != null) {
-            target.requirePersonTarget()
-            require(target != RecordLink(Person::class, aggregateId))
-        }
-    }
-}
-
-public data class PersonSnapshot(
-    public val id: PersonId,
-    public val details: PersonDetails,
-    public val identifiers: ImmutableList<Identifier>,
-    public val active: Boolean?,
-    public val links: ImmutableList<PersonLink>,
-    public val history: ImmutableList<PersonRevised>,
-)
 
 public class Person(
     id: PersonId = PersonId(),

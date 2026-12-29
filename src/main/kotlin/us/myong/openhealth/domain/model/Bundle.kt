@@ -4,29 +4,6 @@ import java.time.Instant
 
 public typealias BundleId = Id<Bundle>
 
-public enum class BundleType {
-    DOCUMENT,
-    MESSAGE,
-    TRANSACTION,
-    TRANSACTION_RESPONSE,
-    BATCH,
-    BATCH_RESPONSE,
-    HISTORY,
-    SEARCHSET,
-    COLLECTION,
-}
-
-public data class BundleEntry(
-    public val resource: RecordLink<*>,
-    public val fullUrl: Namespace? = null,
-    public val version: String? = null,
-) {
-    init {
-        require(version == null || version.isNotBlank())
-        require(fullUrl == null || "/_history/" !in fullUrl.value) { "Use a version-independent entry URL" }
-    }
-}
-
 public class Bundle(
     id: BundleId = BundleId(),
     public val type: BundleType,

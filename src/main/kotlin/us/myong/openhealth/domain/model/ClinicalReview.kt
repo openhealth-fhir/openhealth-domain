@@ -4,19 +4,6 @@ import java.math.BigDecimal
 
 public typealias ClinicalReviewId = Id<ClinicalReview>
 
-public enum class ReviewStatus { PENDING, ACCEPTED, REJECTED }
-
-public data class ClinicalReviewDecision(
-    public val status: ReviewStatus,
-    public val reviewer: ActionContext,
-    public val reason: CodeableConcept,
-) {
-    init {
-        require(status != ReviewStatus.PENDING)
-        reviewer.requireHuman()
-    }
-}
-
 /** A derived candidate stays separate from the clinical record, even after a review decision. */
 public class ClinicalReview(
     id: ClinicalReviewId = ClinicalReviewId(),

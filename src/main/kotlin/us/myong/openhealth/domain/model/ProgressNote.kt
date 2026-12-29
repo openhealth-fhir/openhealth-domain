@@ -4,42 +4,6 @@ import java.time.LocalDate
 
 public typealias ProgressNoteId = Id<ProgressNote>
 
-public enum class NoteType(
-    public val code: String,
-) {
-    INITIAL("initial"),
-    PROGRESS("progress"),
-    FOLLOW_UP("followup"),
-    CONSULTATION("consultation"),
-    PROCEDURE("procedure"),
-    DISCHARGE("discharge"),
-}
-
-public data class SoapNote(
-    public val subjective: String? = null,
-    public val objective: String? = null,
-    public val assessment: String? = null,
-    public val plan: String? = null,
-) {
-    init {
-        val sections = listOfNotNull(subjective, objective, assessment, plan)
-        require(sections.isNotEmpty() && sections.none(String::isBlank))
-    }
-}
-
-public data class SignedNote(
-    public val version: Long,
-    public val content: SoapNote,
-    public val author: PractitionerId,
-    public val context: ActionContext,
-    public val amendmentReason: CodeableConcept? = null,
-) {
-    init {
-        require(version > 0 && (version == 1L) == (amendmentReason == null))
-        context.requireHuman()
-    }
-}
-
 public class ProgressNote(
     id: ProgressNoteId = ProgressNoteId(),
     public val patientId: PatientId,

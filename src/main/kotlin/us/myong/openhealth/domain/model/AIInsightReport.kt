@@ -4,16 +4,6 @@ import java.math.BigDecimal
 
 public typealias AIInsightReportId = Id<AIInsightReport>
 
-public data class AIInsightReviewed(
-    override val aggregateId: AIInsightReportId,
-    public val decision: ClinicalReviewDecision,
-    public val correction: Identifier?,
-) : DomainEvent<AIInsightReport> {
-    init {
-        require(correction == null || decision.status == ReviewStatus.ACCEPTED)
-    }
-}
-
 /** Acceptance is a review decision. It never creates a diagnosis or a medication order. */
 public class AIInsightReport(
     id: AIInsightReportId = AIInsightReportId(),

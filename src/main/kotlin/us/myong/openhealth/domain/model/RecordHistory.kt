@@ -1,56 +1,5 @@
 package us.myong.openhealth.domain.model
 
-import java.time.Instant
-
-public enum class ActorType { LOCAL_USER, OPERATOR, CONNECTOR, BATCH_WORKER, AI_JOB, SYSTEM }
-
-public enum class RecordSource {
-    MANUAL,
-    FHIR_BUNDLE,
-    PROVIDER_IMPORT,
-    APPLE_HEALTH,
-    DOCUMENT_PARSE,
-    AI_GENERATED,
-    PAYMENT_STATEMENT,
-}
-
-public data class ActionContext(
-    public val requestId: Identifier,
-    public val actorType: ActorType,
-    public val actorId: Identifier,
-    public val source: RecordSource,
-    public val occurredAt: Instant,
-    public val recordedAt: Instant,
-    public val sourceRef: Identifier? = null,
-) {
-    init {
-        require(source == RecordSource.MANUAL || sourceRef != null)
-    }
-
-    internal fun requireHuman() {
-        require(actorType == ActorType.OPERATOR || actorType == ActorType.LOCAL_USER) { "Human decision required" }
-    }
-}
-
-public enum class RecordState { CURRENT, HIDDEN, VOIDED, ENTERED_IN_ERROR }
-
-public enum class RecordChange { CREATED, AMENDED, HIDDEN, RESTORED, VOIDED, MARKED_IN_ERROR }
-
-public data class RecordRevision(
-    public val target: RecordVersion,
-    public val patientId: PatientId,
-    public val action: RecordChange,
-    public val context: ActionContext,
-    public val reason: CodeableConcept? = null,
-) {
-    init {
-        require(action == RecordChange.CREATED || reason != null)
-        require((action == RecordChange.CREATED) == (target.version == 1L))
-        target.requirePatient(patientId)
-        if (action == RecordChange.VOIDED || action == RecordChange.MARKED_IN_ERROR) context.requireHuman()
-    }
-}
-
 /** Append-only legal history. Each version points at an immutable content snapshot held by an adapter. */
 public class RecordHistory(
     public val record: RecordLink<*>,

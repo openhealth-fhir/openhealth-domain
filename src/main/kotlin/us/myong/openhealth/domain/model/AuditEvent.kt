@@ -4,37 +4,6 @@ import java.time.Instant
 
 public typealias AuditEventId = Id<AuditEvent>
 
-public enum class AuditAction(
-    wire: String,
-) : BoundCode {
-    CREATE("C"),
-    READ("R"),
-    UPDATE("U"),
-    DELETE("D"),
-    EXECUTE("E"),
-    ;
-
-    override val code: Code = Code(wire)
-}
-
-public enum class AuditOutcome(
-    wire: String,
-) : BoundCode {
-    SUCCESS("0"),
-    MINOR_FAILURE("4"),
-    SERIOUS_FAILURE("8"),
-    MAJOR_FAILURE("12"),
-    ;
-
-    override val code: Code = Code(wire)
-}
-
-public data class AuditAgent(
-    public val who: RecordLink<*>,
-    public val requestor: Boolean,
-    public val role: CodeableConcept? = null,
-)
-
 public class AuditEvent(
     id: AuditEventId = AuditEventId(),
     public val type: Coding,

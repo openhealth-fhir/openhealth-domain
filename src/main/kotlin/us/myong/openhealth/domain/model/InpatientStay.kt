@@ -4,28 +4,6 @@ import java.time.OffsetDateTime
 
 public typealias InpatientStayId = Id<InpatientStay>
 
-public data class BedAssignment(
-    public val bed: LocationId,
-    public val from: OffsetDateTime,
-    public val until: OffsetDateTime? = null,
-) {
-    init {
-        require(until == null || until.isAfter(from))
-    }
-}
-
-public data class PatientDischarged(
-    public val patientId: PatientId,
-    public val encounterId: EncounterId,
-    public val whenDischarged: OffsetDateTime,
-    public val disposition: CodeableConcept,
-)
-
-public data class StayEnded(
-    override val aggregateId: InpatientStayId,
-    public val discharge: PatientDischarged,
-) : DomainEvent<InpatientStay>
-
 public class InpatientStay internal constructor(
     id: InpatientStayId = InpatientStayId(),
     public val encounterId: EncounterId,

@@ -37,6 +37,8 @@ class PersonalConnectionTest :
                     "health-connect",
                     "oura",
                     "redconnect",
+                    "goodoc",
+                    "ddocdoc",
                 )
             PersonalProvider.entries.forEach {
                 val link = profile.connect(PersonalConnectionId(it.code), it, grant)

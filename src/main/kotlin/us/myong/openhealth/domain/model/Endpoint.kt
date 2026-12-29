@@ -2,8 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias EndpointId = Id<Endpoint>
 
-public enum class EndpointStatus { ACTIVE, SUSPENDED, ERROR, OFF, ENTERED_IN_ERROR, TEST }
-
 public class Endpoint(
     id: EndpointId = EndpointId(),
     public val status: EndpointStatus,

@@ -1,71 +1,8 @@
 package us.myong.openhealth.domain.model
 
 import java.time.Instant
-import java.time.OffsetDateTime
 
 public typealias PersonalProfileId = Id<PersonalProfile>
-
-/** The member is the local owner. Only verified patients can receive imported clinical records. */
-public data class PersonalSubject(
-    public val memberId: MemberId,
-    public val patientId: PatientId,
-) {
-    internal fun manualSample(
-        at: OffsetDateTime,
-        id: String,
-    ): MeasurementSource = MeasurementSource(Namespace("urn:openhealth:manual"), patientId, at, sampleId = id)
-}
-
-public data class ProfileDetails(
-    public val nickname: String,
-    public val locale: String? = null,
-    public val avatar: Namespace? = null,
-    public val avatarColor: String? = null,
-    public val demographics: Demographics = Demographics(),
-    public val bloodType: CodeableConcept? = null,
-    public val notes: String? = null,
-) {
-    init {
-        require(nickname.isNotBlank() && nickname.length <= 100)
-        require(listOfNotNull(locale, avatarColor, notes).none(String::isBlank))
-    }
-}
-
-public data class PersonalPatientLinked(
-    override val aggregateId: PersonalProfileId,
-    public val subject: PersonalSubject,
-    public val context: ActionContext,
-) : DomainEvent<PersonalProfile>
-
-public data class ProfileActivityChanged(
-    override val aggregateId: PersonalProfileId,
-    public val active: Boolean,
-    public val occurredAt: Instant,
-) : DomainEvent<PersonalProfile>
-
-public data class ConnectionRegistration(
-    public val provider: PersonalProvider,
-    public val connectionId: PersonalConnectionId,
-)
-
-/** A trusted persistence snapshot. Public commands must use the profile's transitions. */
-public data class PersonalProfileState(
-    public val id: PersonalProfileId,
-    public val details: ProfileDetails,
-    public val patientId: PatientId?,
-    public val active: Boolean,
-    public val activation: Long,
-    public val changedAt: Instant?,
-    public val connections: ImmutableList<ConnectionRegistration>,
-) {
-    init {
-        require(activation > 0 && (active || activation > 1))
-        require(changedAt != null || (patientId == null && activation == 1L))
-        require(patientId != null || connections.isEmpty())
-        require(connections.distinctBy { it.connectionId }.size == connections.size)
-        require(connections.distinctBy { it.provider }.size == connections.size)
-    }
-}
 
 /** A standalone profile needs neither a household nor a clinical chart. */
 public class PersonalProfile(

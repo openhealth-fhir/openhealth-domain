@@ -4,10 +4,6 @@ import java.time.Instant
 
 public typealias SubscriptionId = Id<Subscription>
 
-public enum class SubscriptionStatus { REQUESTED, ACTIVE, ERROR, OFF }
-
-public enum class SubscriptionChannel { REST_HOOK, WEBSOCKET, EMAIL, SMS, MESSAGE }
-
 public class Subscription(
     id: SubscriptionId = SubscriptionId(),
     public val status: SubscriptionStatus,

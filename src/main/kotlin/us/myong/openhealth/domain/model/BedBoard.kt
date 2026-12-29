@@ -4,12 +4,6 @@ import java.time.OffsetDateTime
 
 public typealias BedBoardId = Id<BedBoard>
 
-public data class BedOccupancy(
-    public val stayId: InpatientStayId,
-    public val encounterId: EncounterId,
-    public val patientId: PatientId,
-)
-
 /** The board and stay must be persisted in one transaction by the admission adapter. */
 public class BedBoard(
     id: BedBoardId = BedBoardId(),

@@ -2,8 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias SupplyDeliveryId = Id<SupplyDelivery>
 
-public enum class DeliveryStatus { IN_PROGRESS, COMPLETED, ABANDONED, ENTERED_IN_ERROR }
-
 public class SupplyDelivery(
     id: SupplyDeliveryId = SupplyDeliveryId(),
     public val item: SupplyItem,

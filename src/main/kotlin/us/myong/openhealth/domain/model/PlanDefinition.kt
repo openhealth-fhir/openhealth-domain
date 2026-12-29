@@ -2,17 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias PlanDefinitionId = Id<PlanDefinition>
 
-public data class PlanAction(
-    public val code: Code,
-    public val definition: Canonical,
-    public val title: String,
-    public val triggers: ImmutableList<ClinicalTrigger> = immutableListOf(),
-) {
-    init {
-        require(title.isNotBlank())
-    }
-}
-
 public class PlanDefinition(
     id: PlanDefinitionId = PlanDefinitionId(),
     public val publication: Publication,

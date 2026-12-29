@@ -2,8 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias ImmunizationEvaluationId = Id<ImmunizationEvaluation>
 
-public enum class EvaluationStatus { COMPLETED, ENTERED_IN_ERROR }
-
 public class ImmunizationEvaluation(
     id: ImmunizationEvaluationId = ImmunizationEvaluationId(),
     public val patientId: PatientId,

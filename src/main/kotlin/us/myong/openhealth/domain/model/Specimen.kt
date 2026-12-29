@@ -4,20 +4,6 @@ import java.time.OffsetDateTime
 
 public typealias SpecimenId = Id<Specimen>
 
-public enum class SpecimenStatus { AVAILABLE, UNAVAILABLE, UNSATISFACTORY, ENTERED_IN_ERROR }
-
-public data class SpecimenCollection(
-    public val collected: ClinicalTiming,
-    public val collector: CareProvider? = null,
-    public val bodySite: CodeableConcept? = null,
-    public val method: CodeableConcept? = null,
-    public val quantity: Quantity? = null,
-) {
-    init {
-        quantity?.requirePositiveAmount()
-    }
-}
-
 public class Specimen(
     id: SpecimenId = SpecimenId(),
     public val patientId: PatientId,

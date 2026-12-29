@@ -2,8 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias FlagId = Id<Flag>
 
-public enum class FlagStatus { ACTIVE, INACTIVE, ENTERED_IN_ERROR }
-
 public class Flag(
     id: FlagId = FlagId(),
     public val patientId: PatientId,

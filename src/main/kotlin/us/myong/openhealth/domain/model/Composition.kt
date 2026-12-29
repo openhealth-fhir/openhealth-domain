@@ -2,36 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias CompositionId = Id<Composition>
 
-public enum class Confidentiality(
-    wire: String,
-) : BoundCode {
-    UNRESTRICTED("U"),
-    LOW("L"),
-    MODERATE("M"),
-    NORMAL("N"),
-    RESTRICTED("R"),
-    VERY_RESTRICTED("V"),
-    ;
-
-    override val code: Code = Code(wire)
-}
-
-public enum class CompositionStatus { PRELIMINARY, FINAL, AMENDED, ENTERED_IN_ERROR }
-
-public data class DocumentSection(
-    public val title: String,
-    public val code: CodeableConcept? = null,
-    public val narrative: String? = null,
-    public val entries: ImmutableList<RecordLink<*>> = immutableListOf(),
-    public val emptyReason: CodeableConcept? = null,
-) {
-    init {
-        require(title.isNotBlank() && (narrative == null || narrative.isNotBlank()))
-        require(narrative != null || entries.isNotEmpty() || emptyReason != null)
-        require(entries.isEmpty() || emptyReason == null)
-    }
-}
-
 public class Composition(
     id: CompositionId = CompositionId(),
     public val status: CompositionStatus,

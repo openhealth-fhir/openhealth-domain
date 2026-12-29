@@ -2,8 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias SubstanceId = Id<Substance>
 
-public enum class SubstanceStatus { ACTIVE, INACTIVE, ENTERED_IN_ERROR }
-
 public class Substance(
     id: SubstanceId = SubstanceId(),
     public val code: CodeableConcept,

@@ -6,25 +6,6 @@ import java.time.OffsetDateTime
 
 public typealias HydrationPlanId = Id<HydrationPlan>
 
-public data class WaterContainer(
-    public val key: Code,
-    public val name: String,
-    public val volumeMl: Int,
-) {
-    init {
-        require(name.isNotBlank() && volumeMl > 0)
-    }
-}
-
-public data class WaterGoal(
-    public val effective: LocalDate,
-    public val dailyMl: Int,
-) {
-    init {
-        require(dailyMl > 0)
-    }
-}
-
 /** Drinking creates ordinary nutrition records, so summaries never need a second water ledger. */
 public class HydrationPlan(
     id: HydrationPlanId = HydrationPlanId(),

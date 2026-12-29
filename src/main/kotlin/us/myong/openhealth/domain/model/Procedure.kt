@@ -2,22 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias ProcedureId = Id<Procedure>
 
-public enum class ProcedureStatus {
-    PREPARATION,
-    IN_PROGRESS,
-    NOT_DONE,
-    ON_HOLD,
-    STOPPED,
-    COMPLETED,
-    ENTERED_IN_ERROR,
-    UNKNOWN,
-}
-
-public data class ProcedurePerformer(
-    public val actor: CareProvider,
-    public val function: CodeableConcept? = null,
-)
-
 public class Procedure(
     id: ProcedureId = ProcedureId(),
     public val patientId: PatientId,

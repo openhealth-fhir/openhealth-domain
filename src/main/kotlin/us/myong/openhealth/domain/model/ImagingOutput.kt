@@ -1,26 +1,5 @@
 package us.myong.openhealth.domain.model
 
-import java.math.BigDecimal
-
-public enum class MeshFormat(
-    public val code: String,
-) {
-    STL("stl"),
-    OBJ("obj"),
-    PLY("ply"),
-    GLB("glb"),
-}
-
-public data class SegmentedRegion(
-    public val structure: Coding,
-    public val volumeMl: BigDecimal,
-    public val side: BodyLaterality? = null,
-) {
-    init {
-        require(structure.system != null && volumeMl.signum() >= 0)
-    }
-}
-
 /** A generated file is referenced by the artifact. Its measurements are tied to a single source study. */
 public sealed interface ImagingOutput {
     public val studyId: ImagingStudyId

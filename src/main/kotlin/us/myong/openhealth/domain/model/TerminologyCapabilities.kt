@@ -2,16 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias TerminologyCapabilitiesId = Id<TerminologyCapabilities>
 
-public enum class CodeSearchSupport(
-    wire: String,
-) : BoundCode {
-    EXPLICIT("explicit"),
-    ALL("all"),
-    ;
-
-    override val code: Code = Code(wire)
-}
-
 public class TerminologyCapabilities(
     id: TerminologyCapabilitiesId = TerminologyCapabilitiesId(),
     public val publication: Publication,

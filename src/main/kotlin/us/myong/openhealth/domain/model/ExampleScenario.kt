@@ -2,12 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias ExampleScenarioId = Id<ExampleScenario>
 
-public data class ScenarioStep(
-    public val operation: Code,
-    public val initiator: Code,
-    public val receiver: Code,
-)
-
 public class ExampleScenario(
     id: ExampleScenarioId = ExampleScenarioId(),
     public val publication: Publication,

@@ -2,10 +2,6 @@ package us.myong.openhealth.domain.model
 
 import java.time.LocalDate
 
-public enum class NameOrder { GIVEN_FIRST, FAMILY_FIRST }
-
-public enum class PersonField { NAMES, BIRTH_DATE, GENDER, CONTACTS, ADDRESSES }
-
 /** Only the demographics shared by a person and their roles. Clinical facts stay on the chart. */
 public data class PersonDetails(
     public val names: ImmutableList<PersonName> = immutableListOf(),
@@ -78,10 +74,6 @@ public data class PersonDetails(
             addresses = if (PersonField.ADDRESSES in fields) source.addresses else addresses,
         )
     }
-}
-
-public sealed interface PersonRole {
-    public val personDetails: PersonDetails
 }
 
 public fun List<ContactPoint>.preferredContact(

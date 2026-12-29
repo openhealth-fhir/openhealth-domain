@@ -1,6 +1,5 @@
 package us.myong.openhealth.domain.model
 
-import java.net.URI
 import java.util.UUID
 
 /** Local identity. The type parameter prevents references to a different kind of record. */
@@ -24,29 +23,4 @@ public value class Id<T>(
 internal fun String.canonicalUuid(): UUID? {
     if (length != 36) return null
     return runCatching { UUID.fromString(this) }.getOrNull()?.takeIf { it.toString() == this }
-}
-
-/** A business identifier is meaningful within its issuing namespace, independently of a local record ID. */
-public data class Identifier(
-    public val value: String,
-    public val system: Namespace? = null,
-    public val use: IdentifierUse? = null,
-    public val type: CodeableConcept? = null,
-    public val period: ClinicalPeriod? = null,
-    public val assigner: OrganizationId? = null,
-) {
-    init {
-        require(value.isNotBlank())
-    }
-}
-
-public enum class IdentifierUse { USUAL, OFFICIAL, TEMPORARY, SECONDARY, OLD }
-
-@JvmInline
-public value class Namespace(
-    public val value: String,
-) {
-    init {
-        require(URI.create(value).isAbsolute) { "An absolute namespace URI is required" }
-    }
 }

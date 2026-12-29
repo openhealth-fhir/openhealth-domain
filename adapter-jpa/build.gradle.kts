@@ -9,21 +9,21 @@ group = rootProject.group
 version = rootProject.version
 
 kotlin {
-    jvmToolchain(25)
+    val jdkVersion = libs.versions.jdk.get()
+    jvmToolchain(jdkVersion.toInt())
     explicitApi()
 }
 
 dependencies {
     api(project(":"))
-    api("org.springframework.data:spring-data-jpa:4.1.4")
-    api("jakarta.persistence:jakarta.persistence-api:3.2.0")
-    api("org.springframework:spring-tx:7.0.12")
+    api(libs.springDataJpa4)
+    api(libs.persistenceApi2)
+    api(libs.springTx)
 
-    testImplementation("org.springframework:spring-orm:7.0.12")
-    testImplementation("org.hibernate.orm:hibernate-core:7.4.18.Final")
-    testRuntimeOnly("com.h2database:h2:2.4.240")
-    testImplementation("io.kotest:kotest-runner-junit5:6.3.0")
-    testImplementation("io.kotest:kotest-assertions-core:6.3.0")
+    testImplementation(libs.springOrm)
+    testImplementation(libs.hibernateCore7)
+    testRuntimeOnly(libs.h2)
+    testImplementation(libs.bundles.kotest)
 }
 
 tasks.test {
@@ -31,7 +31,7 @@ tasks.test {
 }
 
 jacoco {
-    toolVersion = "0.8.16"
+    toolVersion = libs.versions.jacoco.get()
 }
 
 tasks.jacocoTestReport {

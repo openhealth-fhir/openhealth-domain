@@ -2,33 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias TaskId = Id<Task>
 
-public enum class TaskIntent {
-    UNKNOWN,
-    PROPOSAL,
-    PLAN,
-    ORDER,
-    ORIGINAL_ORDER,
-    REFLEX_ORDER,
-    FILLER_ORDER,
-    INSTANCE_ORDER,
-    OPTION,
-}
-
-public enum class TaskStatus {
-    DRAFT,
-    REQUESTED,
-    RECEIVED,
-    ACCEPTED,
-    REJECTED,
-    READY,
-    CANCELLED,
-    IN_PROGRESS,
-    ON_HOLD,
-    FAILED,
-    COMPLETED,
-    ENTERED_IN_ERROR,
-}
-
 public class Task(
     id: TaskId = TaskId(),
     public val intent: TaskIntent,

@@ -2,11 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias FamilyId = Id<Family>
 
-public data class FamilyMember(
-    public val memberId: MemberId,
-    public val relationship: CodeableConcept? = null,
-)
-
 /** Display order is explicit. Neither membership nor relationship authorizes access to a chart. */
 public class Family(
     id: FamilyId = FamilyId(),

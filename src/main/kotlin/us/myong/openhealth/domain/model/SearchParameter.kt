@@ -2,58 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias SearchParameterId = Id<SearchParameter>
 
-public enum class XPathUsage(
-    wire: String,
-) : BoundCode {
-    NORMAL("normal"),
-    PHONETIC("phonetic"),
-    NEARBY("nearby"),
-    DISTANCE("distance"),
-    OTHER("other"),
-    ;
-
-    override val code: Code = Code(wire)
-}
-
-public enum class SearchModifier(
-    wire: String,
-) : BoundCode {
-    MISSING("missing"),
-    EXACT("exact"),
-    CONTAINS("contains"),
-    NOT("not"),
-    TEXT("text"),
-    IN("in"),
-    NOT_IN("not-in"),
-    BELOW("below"),
-    ABOVE("above"),
-    TYPE("type"),
-    IDENTIFIER("identifier"),
-    OF_TYPE("ofType"),
-    ;
-
-    override val code: Code = Code(wire)
-}
-
-public enum class SearchComparator(
-    wire: String,
-) : BoundCode {
-    EQUAL("eq"),
-    NOT_EQUAL("ne"),
-    GREATER_THAN("gt"),
-    LESS_THAN("lt"),
-    GREATER_OR_EQUAL("ge"),
-    LESS_OR_EQUAL("le"),
-    STARTS_AFTER("sa"),
-    ENDS_BEFORE("eb"),
-    APPROXIMATE("ap"),
-    ;
-
-    override val code: Code = Code(wire)
-}
-
-public enum class SearchType { NUMBER, DATE, STRING, TOKEN, REFERENCE, COMPOSITE, QUANTITY, URI, SPECIAL }
-
 public class SearchParameter(
     id: SearchParameterId = SearchParameterId(),
     public val publication: Publication,

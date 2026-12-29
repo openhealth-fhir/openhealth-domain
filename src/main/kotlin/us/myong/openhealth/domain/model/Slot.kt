@@ -2,8 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias SlotId = Id<Slot>
 
-public enum class SlotStatus { FREE, BUSY, BUSY_UNAVAILABLE, BUSY_TENTATIVE, ENTERED_IN_ERROR }
-
 public class Slot(
     id: SlotId = SlotId(),
     public val scheduleId: AppointmentScheduleId,

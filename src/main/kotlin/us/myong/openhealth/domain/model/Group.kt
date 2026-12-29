@@ -2,14 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias GroupId = Id<Group>
 
-public enum class GroupType { PERSON, ANIMAL, PRACTITIONER, DEVICE, MEDICATION, SUBSTANCE }
-
-public data class GroupMember(
-    public val entity: RecordLink<*>,
-    public val period: ClinicalPeriod? = null,
-    public val inactive: Boolean? = null,
-)
-
 public class Group(
     id: GroupId = GroupId(),
     public val type: GroupType,

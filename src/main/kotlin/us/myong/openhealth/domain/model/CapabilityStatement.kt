@@ -2,8 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias CapabilityStatementId = Id<CapabilityStatement>
 
-public enum class CapabilityKind { INSTANCE, CAPABILITY, REQUIREMENTS }
-
 public class CapabilityStatement(
     id: CapabilityStatementId = CapabilityStatementId(),
     public val publication: Publication,

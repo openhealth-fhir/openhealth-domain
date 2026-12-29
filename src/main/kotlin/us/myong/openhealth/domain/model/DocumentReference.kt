@@ -4,8 +4,6 @@ import java.time.Instant
 
 public typealias DocumentReferenceId = Id<DocumentReference>
 
-public enum class DocumentStatus { CURRENT, SUPERSEDED, ENTERED_IN_ERROR }
-
 public class DocumentReference(
     id: DocumentReferenceId = DocumentReferenceId(),
     status: DocumentStatus,

@@ -4,16 +4,6 @@ import java.time.Instant
 
 public typealias PersonalNoteId = Id<PersonalNote>
 
-public data class NoteContent(
-    public val text: String,
-    public val title: String? = null,
-    public val category: Code? = null,
-) {
-    init {
-        require(text.isNotBlank() && (title == null || title.isNotBlank()))
-    }
-}
-
 /** A private journal entry is distinct from a signed clinical progress note. */
 public class PersonalNote(
     id: PersonalNoteId = PersonalNoteId(),

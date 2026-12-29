@@ -2,13 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias PaymentReconciliationId = Id<PaymentReconciliation>
 
-public data class PaymentAllocation(
-    public val type: CodeableConcept,
-    public val amount: Money,
-    public val request: RecordLink<*>? = null,
-    public val payee: CareProvider? = null,
-)
-
 public class PaymentReconciliation(
     id: PaymentReconciliationId = PaymentReconciliationId(),
     public val status: FinancialStatus,

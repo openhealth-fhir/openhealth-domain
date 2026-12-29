@@ -2,17 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias MedicationStatementId = Id<MedicationStatement>
 
-public enum class MedicationStatementStatus {
-    ACTIVE,
-    COMPLETED,
-    ENTERED_IN_ERROR,
-    INTENDED,
-    STOPPED,
-    ON_HOLD,
-    UNKNOWN,
-    NOT_TAKEN,
-}
-
 /** A reported history does not prove an administration or a prescription. */
 public class MedicationStatement(
     id: MedicationStatementId = MedicationStatementId(),
@@ -27,15 +16,3 @@ public class MedicationStatement(
     public val statusReasons: ImmutableList<CodeableConcept> = immutableListOf(),
     public val dosages: ImmutableList<Dosage> = immutableListOf(),
 ) : AggregateRoot<MedicationStatement>(id)
-
-public sealed interface InformationSource {
-    public data object PatientSelf : InformationSource
-
-    public data class Provider(
-        public val provider: CareProvider,
-    ) : InformationSource
-
-    public data class RelatedPerson(
-        public val relationship: CodeableConcept,
-    ) : InformationSource
-}

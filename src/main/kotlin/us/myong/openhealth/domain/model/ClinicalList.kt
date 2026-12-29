@@ -2,17 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias ClinicalListId = Id<ClinicalList>
 
-public enum class ListStatus { CURRENT, RETIRED, ENTERED_IN_ERROR }
-
-public enum class ListMode { WORKING, SNAPSHOT, CHANGES }
-
-public data class ListEntry(
-    public val item: RecordLink<*>,
-    public val flag: CodeableConcept? = null,
-    public val deleted: Boolean? = null,
-    public val date: ClinicalTime? = null,
-)
-
 public class ClinicalList(
     id: ClinicalListId = ClinicalListId(),
     public val status: ListStatus,

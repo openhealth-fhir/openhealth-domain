@@ -6,15 +6,9 @@ import us.myong.openhealth.domain.model.ImmutableList
 import us.myong.openhealth.domain.model.Person
 import us.myong.openhealth.domain.model.PersonDetails
 import us.myong.openhealth.domain.model.PersonField
-import us.myong.openhealth.domain.model.PersonId
 import us.myong.openhealth.domain.model.isCurrentOn
 import us.myong.openhealth.domain.model.sameValue
 import java.time.LocalDate
-
-public data class PersonCandidate(
-    public val personId: PersonId,
-    public val conflicts: ImmutableList<PersonField>,
-)
 
 /** Search narrows the review list. Even a single candidate still needs an identity decision. */
 public object PersonMatching {

@@ -2,31 +2,8 @@ package us.myong.openhealth.domain.model
 
 import java.math.BigDecimal
 import java.time.Duration
-import java.time.OffsetDateTime
 
 public typealias WorkoutSessionId = Id<WorkoutSession>
-
-public data class WorkoutSet(
-    public val exercise: CodeableConcept,
-    public val repetitions: Int,
-    public val loadKg: BigDecimal? = null,
-    public val kind: Code? = null,
-) {
-    init {
-        require(repetitions > 0 && (loadKg == null || loadKg.signum() >= 0))
-    }
-}
-
-public data class RoutePoint(
-    public val measuredAt: OffsetDateTime,
-    public val latitude: BigDecimal,
-    public val longitude: BigDecimal,
-    public val elevationMetres: BigDecimal? = null,
-) {
-    init {
-        require(latitude.abs() <= BigDecimal("90") && longitude.abs() <= BigDecimal("180"))
-    }
-}
 
 public class WorkoutSession(
     id: WorkoutSessionId = WorkoutSessionId(),

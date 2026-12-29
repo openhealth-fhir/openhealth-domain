@@ -2,8 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias ChargeItemId = Id<ChargeItem>
 
-public enum class ChargeStatus { PLANNED, BILLABLE, NOT_BILLABLE, ABORTED, BILLED, ENTERED_IN_ERROR, UNKNOWN }
-
 public class ChargeItem(
     id: ChargeItemId = ChargeItemId(),
     status: ChargeStatus,

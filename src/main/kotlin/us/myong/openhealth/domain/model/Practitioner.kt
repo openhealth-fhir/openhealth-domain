@@ -4,13 +4,6 @@ import java.time.LocalDate
 
 public typealias PractitionerId = Id<Practitioner>
 
-public data class Qualification(
-    public val code: CodeableConcept,
-    public val identifiers: ImmutableList<Identifier> = immutableListOf(),
-    public val issuer: OrganizationId? = null,
-    public val validDuring: ClinicalPeriod? = null,
-)
-
 public class Practitioner(
     id: PractitionerId = PractitionerId(),
     public val identifiers: ImmutableList<Identifier> = immutableListOf(),
@@ -81,8 +74,3 @@ public class Practitioner(
         record(approval)
     }
 }
-
-public data class PractitionerQualificationsChanged(
-    override val aggregateId: PractitionerId,
-    public val context: ActionContext,
-) : DomainEvent<Practitioner>

@@ -8,14 +8,6 @@ import java.lang.reflect.InvocationTargetException
 import kotlin.reflect.full.memberProperties
 import kotlin.reflect.full.primaryConstructor
 
-private data class RequiredElement(
-    val resource: String,
-    val name: String,
-    val maximum: String,
-    val property: String,
-    val binding: String,
-)
-
 private fun fixture(name: String): List<String> =
     requireNotNull(R4ContractTest::class.java.getResourceAsStream("/$name")).bufferedReader().use { it.readLines() }
 

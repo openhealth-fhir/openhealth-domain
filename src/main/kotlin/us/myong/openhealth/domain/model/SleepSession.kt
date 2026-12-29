@@ -4,13 +4,6 @@ import java.time.Duration
 
 public typealias SleepSessionId = Id<SleepSession>
 
-public enum class SleepStage { AWAKE, ASLEEP, CORE, DEEP, REM }
-
-public data class SleepInterval(
-    public val window: TimeWindow,
-    public val stage: SleepStage,
-)
-
 /** The recording window includes time in bed. Gaps are unclassified, never counted as sleep or wake. */
 public class SleepSession(
     id: SleepSessionId = SleepSessionId(),

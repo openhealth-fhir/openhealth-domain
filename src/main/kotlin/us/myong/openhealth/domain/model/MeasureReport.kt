@@ -2,19 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias MeasureReportId = Id<MeasureReport>
 
-public enum class MeasureReportStatus { COMPLETE, PENDING, ERROR }
-
-public enum class MeasureReportType { INDIVIDUAL, SUBJECT_LIST, SUMMARY, DATA_COLLECTION }
-
-public data class PopulationCount(
-    public val code: CodeableConcept,
-    public val count: Int,
-) {
-    init {
-        require(count >= 0)
-    }
-}
-
 public class MeasureReport(
     id: MeasureReportId = MeasureReportId(),
     public val status: MeasureReportStatus,

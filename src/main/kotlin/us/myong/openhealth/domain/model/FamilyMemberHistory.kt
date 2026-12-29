@@ -2,15 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias FamilyMemberHistoryId = Id<FamilyMemberHistory>
 
-public enum class FamilyHistoryStatus { PARTIAL, COMPLETED, ENTERED_IN_ERROR, HEALTH_UNKNOWN }
-
-public data class RelativeCondition(
-    public val code: CodeableConcept,
-    public val onset: ClinicalTiming? = null,
-    public val outcome: CodeableConcept? = null,
-    public val contributedToDeath: Boolean? = null,
-)
-
 public class FamilyMemberHistory(
     id: FamilyMemberHistoryId = FamilyMemberHistoryId(),
     public val patientId: PatientId,

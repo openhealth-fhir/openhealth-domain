@@ -2,32 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias AllergyIntoleranceId = Id<AllergyIntolerance>
 
-public enum class AllergyStatus { ACTIVE, INACTIVE, RESOLVED }
-
-public enum class AllergyVerification { UNCONFIRMED, CONFIRMED, REFUTED, ENTERED_IN_ERROR }
-
-public enum class SensitivityType { ALLERGY, INTOLERANCE }
-
-public enum class AllergenCategory { FOOD, MEDICATION, ENVIRONMENT, BIOLOGIC }
-
-public enum class Criticality { LOW, HIGH, UNABLE_TO_ASSESS }
-
-public enum class ReactionSeverity { MILD, MODERATE, SEVERE }
-
-public data class Reaction(
-    public val manifestations: ImmutableList<CodeableConcept>,
-    public val substance: CodeableConcept? = null,
-    public val severity: ReactionSeverity? = null,
-    public val onset: ClinicalTime? = null,
-    public val exposureRoute: CodeableConcept? = null,
-    public val description: String? = null,
-) {
-    init {
-        require(manifestations.isNotEmpty())
-        require(description == null || description.isNotBlank())
-    }
-}
-
 public class AllergyIntolerance(
     id: AllergyIntoleranceId = AllergyIntoleranceId(),
     public val patientId: PatientId,

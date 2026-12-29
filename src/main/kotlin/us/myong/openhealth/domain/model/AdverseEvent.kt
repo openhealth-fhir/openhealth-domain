@@ -2,8 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias AdverseEventId = Id<AdverseEvent>
 
-public enum class EventActuality { ACTUAL, POTENTIAL }
-
 public class AdverseEvent(
     id: AdverseEventId = AdverseEventId(),
     public val patientId: PatientId,

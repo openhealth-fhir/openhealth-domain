@@ -1,52 +1,8 @@
 package us.myong.openhealth.domain.model
 
-import java.math.BigDecimal
 import java.time.Duration
 
 public typealias MediaId = Id<Media>
-
-public data class MediaSegment(
-    public val start: Duration,
-    public val end: Duration,
-) {
-    init {
-        require(!start.isNegative && end > start)
-    }
-}
-
-/** Coordinates are fractions of the original width and height, independent of displayed zoom. */
-public data class ImageAnnotation(
-    public val x: BigDecimal,
-    public val y: BigDecimal,
-    public val label: String,
-) {
-    init {
-        require(x in BigDecimal.ZERO..BigDecimal.ONE && y in BigDecimal.ZERO..BigDecimal.ONE)
-        require(label.isNotBlank())
-    }
-}
-
-public data class ReportMedia(
-    public val mediaId: MediaId,
-    public val comment: String? = null,
-    public val segment: MediaSegment? = null,
-    public val annotation: ImageAnnotation? = null,
-) {
-    init {
-        require(comment == null || comment.isNotBlank())
-    }
-}
-
-public enum class EventStatus {
-    PREPARATION,
-    IN_PROGRESS,
-    NOT_DONE,
-    ON_HOLD,
-    STOPPED,
-    COMPLETED,
-    ENTERED_IN_ERROR,
-    UNKNOWN,
-}
 
 public class Media(
     id: MediaId = MediaId(),

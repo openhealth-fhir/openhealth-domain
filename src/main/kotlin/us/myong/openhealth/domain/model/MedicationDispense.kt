@@ -2,18 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias MedicationDispenseId = Id<MedicationDispense>
 
-public enum class DispenseStatus {
-    PREPARATION,
-    IN_PROGRESS,
-    CANCELLED,
-    ON_HOLD,
-    COMPLETED,
-    ENTERED_IN_ERROR,
-    STOPPED,
-    DECLINED,
-    UNKNOWN,
-}
-
 public class MedicationDispense(
     id: MedicationDispenseId = MedicationDispenseId(),
     public val status: DispenseStatus,

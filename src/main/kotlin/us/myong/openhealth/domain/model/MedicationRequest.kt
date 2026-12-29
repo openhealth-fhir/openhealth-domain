@@ -2,29 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias MedicationRequestId = Id<MedicationRequest>
 
-public enum class MedicationRequestStatus {
-    ACTIVE,
-    ON_HOLD,
-    CANCELLED,
-    COMPLETED,
-    ENTERED_IN_ERROR,
-    STOPPED,
-    DRAFT,
-    UNKNOWN,
-}
-
-public data class DispensingInstructions(
-    public val quantity: Quantity,
-    public val repeats: Int? = null,
-    public val validity: ClinicalPeriod? = null,
-    public val dispenser: OrganizationId? = null,
-) {
-    init {
-        quantity.requirePositiveAmount()
-        require(repeats == null || repeats >= 0)
-    }
-}
-
 public class MedicationRequest(
     id: MedicationRequestId = MedicationRequestId(),
     public val patientId: PatientId,

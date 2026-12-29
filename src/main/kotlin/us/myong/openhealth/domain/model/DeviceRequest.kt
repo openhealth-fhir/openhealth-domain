@@ -2,16 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias DeviceRequestId = Id<DeviceRequest>
 
-public sealed interface DeviceChoice {
-    public data class Kind(
-        public val code: CodeableConcept,
-    ) : DeviceChoice
-
-    public data class Individual(
-        public val id: DeviceId,
-    ) : DeviceChoice
-}
-
 public class DeviceRequest(
     id: DeviceRequestId = DeviceRequestId(),
     public val patientId: PatientId,

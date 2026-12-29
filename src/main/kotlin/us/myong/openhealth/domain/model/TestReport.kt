@@ -4,10 +4,6 @@ import java.math.BigDecimal
 
 public typealias TestReportId = Id<TestReport>
 
-public enum class TestReportStatus { COMPLETED, IN_PROGRESS, WAITING, STOPPED, ENTERED_IN_ERROR }
-
-public enum class TestResult { PASS, FAIL, PENDING }
-
 public class TestReport(
     id: TestReportId = TestReportId(),
     public val status: TestReportStatus,

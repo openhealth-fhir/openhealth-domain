@@ -4,45 +4,6 @@ import java.time.LocalDate
 
 public typealias ReferralId = Id<Referral>
 
-public enum class ReferralType(
-    public val code: String,
-) {
-    REFERRAL("referral"),
-    RETURN("return"),
-    SECOND_OPINION("second_opinion"),
-    EMERGENCY("emergency"),
-}
-
-public enum class ReferralUrgency(
-    public val code: String,
-) {
-    ROUTINE("routine"),
-    URGENT("urgent"),
-    EMERGENT("emergent"),
-}
-
-public enum class ReferralStatus(
-    public val code: String,
-) {
-    PENDING("pending"),
-    ACCEPTED("accepted"),
-    COMPLETED("completed"),
-    DECLINED("declined"),
-}
-
-/** An institution may be known locally, by its supplied name, or both. */
-public data class ReferralInstitution(
-    public val id: OrganizationId? = null,
-    public val name: String? = null,
-    public val doctor: DoctorAssignment? = null,
-) {
-    init {
-        require(id != null || name != null) { "An institution ID or name is required" }
-        require(doctor == null || doctor.facilityId == id)
-        require(name == null || name.isNotBlank()) { "Institution name must not be blank" }
-    }
-}
-
 /** A referral starts pending; responses can only be recorded through lifecycle operations. */
 public class Referral(
     id: ReferralId = ReferralId(),

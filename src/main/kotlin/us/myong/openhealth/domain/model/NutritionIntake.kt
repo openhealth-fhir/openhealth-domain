@@ -4,17 +4,6 @@ import java.math.BigDecimal
 
 public typealias NutritionIntakeId = Id<NutritionIntake>
 
-public data class FoodPortion(
-    public val food: CodeableConcept,
-    public val amount: Quantity,
-    public val allergens: ImmutableList<CodeableConcept> = immutableListOf(),
-) {
-    init {
-        amount.requirePositiveAmount()
-        require(amount.unit != null)
-    }
-}
-
 /** Actual consumption may be recorded without a prescription. Null and explicit zero remain distinct. */
 public class NutritionIntake(
     id: NutritionIntakeId = NutritionIntakeId(),

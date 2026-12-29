@@ -2,23 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias ConditionId = Id<Condition>
 
-public enum class ConditionStatus { ACTIVE, RECURRENCE, RELAPSE, INACTIVE, REMISSION, RESOLVED }
-
-public enum class ConditionVerification {
-    UNCONFIRMED,
-    PROVISIONAL,
-    DIFFERENTIAL,
-    CONFIRMED,
-    REFUTED,
-    ENTERED_IN_ERROR,
-}
-
-public data class ConditionStage(
-    public val summary: CodeableConcept,
-    public val type: CodeableConcept? = null,
-    public val assessments: ImmutableList<ObservationId> = immutableListOf(),
-)
-
 public class Condition(
     id: ConditionId = ConditionId(),
     public val patientId: PatientId,

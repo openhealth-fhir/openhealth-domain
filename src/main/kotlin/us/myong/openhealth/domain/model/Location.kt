@@ -2,17 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias LocationId = Id<Location>
 
-public enum class LocationStatus { ACTIVE, SUSPENDED, INACTIVE }
-
-public data class Coordinates(
-    public val latitude: Double,
-    public val longitude: Double,
-) {
-    init {
-        require(latitude in -90.0..90.0 && longitude in -180.0..180.0)
-    }
-}
-
 public class Location(
     id: LocationId = LocationId(),
     public val name: String,
@@ -49,9 +38,3 @@ public class Location(
         record(LocationStatusChanged(id, status, context))
     }
 }
-
-public data class LocationStatusChanged(
-    override val aggregateId: LocationId,
-    public val status: LocationStatus,
-    public val context: ActionContext,
-) : DomainEvent<Location>

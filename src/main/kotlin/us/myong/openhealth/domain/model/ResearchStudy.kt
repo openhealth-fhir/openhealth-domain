@@ -2,20 +2,6 @@ package us.myong.openhealth.domain.model
 
 public typealias ResearchStudyId = Id<ResearchStudy>
 
-public enum class StudyStatus {
-    ACTIVE,
-    ADMINISTRATIVELY_COMPLETED,
-    APPROVED,
-    CLOSED_TO_ACCRUAL,
-    CLOSED_TO_ACCRUAL_AND_INTERVENTION,
-    COMPLETED,
-    DISAPPROVED,
-    IN_REVIEW,
-    TEMPORARILY_CLOSED_TO_ACCRUAL,
-    TEMPORARILY_CLOSED_TO_ACCRUAL_AND_INTERVENTION,
-    WITHDRAWN,
-}
-
 public class ResearchStudy(
     id: ResearchStudyId = ResearchStudyId(),
     public val status: StudyStatus,
